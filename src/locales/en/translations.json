@@ -1,0 +1,39 @@
+{
+  "header": {
+    "title": "Pokémon Collection",
+    "btn_favs": "Favorites"
+  },
+  "setting_drop": {
+    "theams": "Theme",
+    "lang": "Language"
+  },
+  "main":{
+    "badge": "Pokémon Collection App",
+    "title_1": "Build Сollection",
+    "title_2": "Pokémon Waiting.",
+    "text": "Create the perfect Pokémon collection. Easy, beautiful, and with full control.",
+    "btn_poke": "Explore Cards",
+    "btn_favs": "Favorites"
+  },
+  "pokemon_list": {
+    "title":"Pokemons List",
+    "text_error_1": "Pokémon not found",
+    "text_error_2": "Try changing the query parameters",
+    "search_placeholder": "Search..",
+    "all_types": "Filters"
+  },
+  "pokemon": {
+    "error_text_1": "Pokémon not found",
+    "btn_back": "Back",
+    "abilities": "Abilities",
+    "locations": "Locations",
+    "stats": "Stats",
+    "exp": "Exp",
+    "height": "Height",
+    "weight": "Weight"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "text_empty": "There are no favorites"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "header": {
+    "title": "Pokémon Collection",
+    "btn_favs": "Вибране"
+  },
+  "setting_drop": {
+    "theams": "Тема",
+    "lang": "Мова"
+  },
+  "main":{
+    "badge": "Додаток Pokémon Collection",
+    "title_1": "Збирай Колекцію.",
+    "title_2": "Покемони Чекають.",
+    "text": "Створіть ідеальну колекцію покемонів. Легко, красиво та з повним контролем.\n",
+    "btn_poke": "Досліджуйте картки",
+    "btn_favs": "Вибране"
+  },
+  "pokemon_list": {
+    "title":"Список покемонів",
+    "text_error_1": "Покемона не знайдено",
+    "text_error_2": "Спробуйте змінити параметри запиту",
+    "search_placeholder": "Пошук..",
+    "all_types": "Фільтрація"
+
+  },
+  "pokemon": {
+    "error_text_1": "Покемона не знайдено",
+    "btn_back": "Назад",
+    "abilities": "Здатності",
+    "locations": "Локації",
+    "stats": "Статистика",
+    "exp": "Досвід",
+    "height": "Висота",
+    "weight": "Вага"
+  },
+  "favorites": {
+    "title": "Вибране",
+    "text_empty": "Улюблених немає"
+  }
+}

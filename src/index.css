@@ -1,0 +1,310 @@
+@import 'tailwindcss';
+/* Уже є */
+:root {
+    --bg-color: #fff;
+    --text-color: #1f2937;
+    --shadow-color: rgba(0,0,0,0.1);
+    --shadow-hover: rgba(0,0,0,0.15);
+    --shadow-active: rgba(0,0,0,0.2);
+}
+
+.dark {
+    --bg-color: #1e2939;
+    --text-color: #fff;
+    --shadow-color: rgba(0,0,0,0.5);
+    --shadow-hover: rgba(0,0,0,0.6);
+    --shadow-active: rgba(0,0,0,0.7);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+
+}
+
+.theme-button {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    box-shadow: 0 4px 12px var(--shadow-color);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    border: none;
+}
+.theme-button:hover {
+    box-shadow: 0 6px 12px var(--shadow-hover);
+}
+.theme-button:active {
+    box-shadow: inset 0 2px 4px var(--shadow-active);
+    transform: translateY(1px);
+}
+
+
+.theme-container {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    box-shadow: 0 4px 12px var(--shadow-color);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    /* відмінності від theme-button: */
+    pointer-events: auto; /* або залишити за замовчуванням */
+}
+
+.theme-container:hover,
+.theme-container:active {
+    box-shadow: 0 4px 12px var(--shadow-color); /* не збільшувати тінь */
+    transform: none; /* без натискання */
+}
+
+
+/* Абсолютні маленькі іконки */
+.icon-badge {
+    position: absolute;
+    border-radius: 9999px;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-color);
+    box-shadow: 0 2px 4px var(--shadow-color);
+    color: var(--text-color);
+}
+
+/* Іконка теми */
+.icon-theme {
+    top: -0.25rem;
+    right: -0.25rem;
+}
+
+/* Іконка мови */
+.icon-lang {
+    top: 1rem;
+    right: -0.25rem;
+    font-size: 0.625rem; /* text-xs */
+    font-weight: 700;
+}
+
+/* Dropdown */
+.theme-dropdown {
+    position: absolute;
+    right: 0;
+    margin-top: 0.75rem;
+    width: 13rem; /* 52 */
+    border-radius: 1rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    z-index: 50;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    box-shadow: 0 10px 15px var(--shadow-color);
+    backdrop-filter: blur(10px);
+}
+
+/* Перемикач теми */
+
+.theme-switch {
+    position: relative;
+    width: 2.75rem;
+    height: 1.5rem;
+}
+
+.theme-switch-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background-color: #ccc;
+    transition: background-color 0.2s;
+}
+
+.dark .theme-switch-bg {
+    background-color: var(--shadow-color);
+}
+
+.theme-switch-thumb {
+    position: absolute;
+    top: 0.125rem; /* 1px / 0.125rem для центру */
+    left: 0.125rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    background-color: var(--bg-color);
+    box-shadow: 0 1px 3px var(--shadow-color);
+    transition: transform 0.2s;
+}
+
+.dark .theme-switch-thumb {
+    transform: translateX(1.25rem);
+}
+
+
+
+.lang-switch {
+    position: relative;
+    width: 2.75rem;
+    height: 1.5rem;
+}
+
+.lang-switch-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background-color: #ccc;
+    transition: background-color 0.2s;
+}
+
+.lang-en .lang-switch-bg {
+    background-color: #ccc;
+}
+
+.lang-uk .lang-switch-bg {
+    background-color: var(--shadow-color);
+}
+
+.lang-switch-thumb {
+    position: absolute;
+    top: 0.125rem;
+    left: 0.125rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    background-color: var(--bg-color);
+    box-shadow: 0 1px 3px var(--shadow-color);
+    transition: transform 0.2s;
+}
+
+.lang-en .lang-switch-thumb {
+    transform: translateX(0);
+}
+
+.lang-uk .lang-switch-thumb {
+    transform: translateX(1.25rem);
+}
+
+
+/* Перемикач мови */
+.lang-en .switch-thumb {
+    transform: translateX(0);
+}
+.lang-uk .switch-thumb {
+    transform: translateX(1.25rem);
+}
+
+
+.theme-card {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    box-shadow: 0 4px 6px var(--shadow-color);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    border-radius: 1rem; /* match rounded-2xl */
+}
+
+.theme-card:hover {
+    box-shadow: 0 6px 12px var(--shadow-hover);
+}
+
+.theme-stat {
+    background-color: var(--bg-color);
+    box-shadow: 0 1px 3px var(--shadow-color);
+    border-radius: 0.5rem;
+    padding: 0.25rem;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.theme-text {
+    color: var(--text-color);
+}
+
+.theme-bg {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.theme-input, .theme-select {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    box-shadow: 0 2px 4px var(--shadow-color);
+    transition: box-shadow 0.2s ease, transform 0.2s ease, background-color 0.3s, color 0.3s;
+}
+
+.theme-input:focus, .theme-select:focus {
+    outline: none;
+    box-shadow: 0 4px 8px var(--shadow-hover);
+}
+
+.theme-spinner {
+    border-radius: 50%;
+    border-top: 2px solid var(--text-color);
+    border-bottom: 2px solid var(--text-color);
+    width: 3rem;
+    height: 3rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+
+.theme-badge {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 0.5rem; /* або 9999px для pill */
+    padding: 0.25rem 1rem;
+    box-shadow: 0 2px 4px var(--shadow-color);
+    backdrop-filter: blur(6px);
+    font-weight: 500;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.2s ease;
+}
+
+/* Статистика покемона */
+.theme-stat {
+    background-color: var(--bg-color);
+    box-shadow: 0 1px 3px var(--shadow-color);
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: box-shadow 0.2s ease, background-color 0.3s;
+}
+
+/* Прогрес-бар */
+.theme-progress {
+    width: 100%;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: #3b82f6;
+    transition: width 0.3s ease;
+}
+
+/* Головний градієнт */
+.theme-gradient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    backdrop-filter: blur(4px);
+    transition: background 0.3s;
+}
+
+.theme-gradient.light {
+    background: linear-gradient(to bottom right, rgba(255,255,255,0.4), rgba(255,255,255,0.1) 50%, transparent);
+}
+
+.theme-gradient.dark {
+    background: linear-gradient(to bottom right, rgba(30,41,57,0.4), rgba(30,41,57,0.1) 50%, transparent);
+}
+
+/* Текст з opacity */
+.theme-text-opacity {
+    color: var(--text-color);
+    opacity: 0.9;
+    transition: color 0.3s;
+}
